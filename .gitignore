@@ -1,0 +1,52 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Odoo and ERP runtime data
+filestore/
+**/filestore/
+*.log
+*.pid
+
+# Databases and backup artifacts
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.tar.gz
+backups/*.sql
+backups/*.zip
+backups/*.7z
+
+# Docker local data
+docker-data/
+volumes/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Build output
+build/
+dist/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
