@@ -1,29 +1,48 @@
 services:
   db:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: odoo
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set password}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   odoo:
-    image: ${ODOO_IMAGE:-odoo:19.0}
+    image: ${ODOO_IMAGE:-odoo:20.0}
     restart: unless-stopped
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     ports:
       - "8069:8069"
     environment:
       HOST: db
       USER: odoo
-      PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - odoo_data:/var/lib/odoo
       - ./custom-addons:/mnt/extra-addons
+      - ./enterprise-addons:/mnt/enterprise-addons:ro
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    restart: unless-stopped
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
 
 volumes:
   postgres_data:
   odoo_data:
+  pgadmin_data:
