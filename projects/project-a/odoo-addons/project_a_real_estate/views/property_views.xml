@@ -1,0 +1,45 @@
+<odoo>
+    <record id="view_project_a_property_list" model="ir.ui.view">
+        <field name="name">project.a.property.list</field>
+        <field name="model">project.a.property</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="postcode"/>
+                <field name="expected_price"/>
+                <field name="bedrooms"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_a_property_form" model="ir.ui.view">
+        <field name="name">project.a.property.form</field>
+        <field name="model">project.a.property</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="postcode"/>
+                        <field name="expected_price"/>
+                        <field name="bedrooms"/>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_a_property" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">project.a.property</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_project_a_root" name="Project A Real Estate"/>
+    <menuitem id="menu_project_a_properties"
+              name="Properties"
+              parent="menu_project_a_root"
+              action="action_project_a_property"/>
+</odoo>
